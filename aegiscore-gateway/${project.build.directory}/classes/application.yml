@@ -1,0 +1,16 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: aegiscore-gateway
+  datasource:
+    url: jdbc:postgresql://localhost:5432/aegiscore
+    username: aegis
+    password: aegis_password
+  jpa:
+    hibernate:
+      ddl-auto: validate   # Hibernate only validates against Flyway; never modifies tables
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
