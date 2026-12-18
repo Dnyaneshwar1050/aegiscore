@@ -1,0 +1,20 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: aegiscore-resilience-control
+  datasource:
+    url: jdbc:postgresql://localhost:5432/aegiscore
+    username: aegis
+    password: aegis_password
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: aegiscore-resilience-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
